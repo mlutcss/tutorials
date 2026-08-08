@@ -1,13 +1,3 @@
-/*
-CSS variables
-
-Global CSS custom properties which used in mlut.
-
---ml-gg = 0.75rem - [grid gutter](section-concepts.html#kssref-concepts-custom_unit-gg).
---ml-gscc = 12 - number of columns in the grid system. Sets by [$gs-columns](section-settings.html#kssref-settings-gs). Available only with `$legacy-grid-system` flag enabled
-
-Styleguide: css_lib.styles.css_vars
-*/
 :root {
   --ml-gg: 0.75rem;
 }
@@ -17,15 +7,6 @@ Styleguide: css_lib.styles.css_vars
   }
 }
 
-/*
-Btn
-
-Helper for creating buttons. Prepares any element to styling as a button.
-
-Markup: ../../../docs/examples/css_lib-helpers/btn/btn.html
-
-Styleguide: css_lib.helpers.btn
-*/
 .btn {
   display: inline-block;
   margin: 0;
