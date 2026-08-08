@@ -18,6 +18,185 @@ Styleguide: css_lib.styles.css_vars
 }
 
 /*
+Generic
+
+Generic CSS that contains `box-sizing`, reset, browser bugs fixes etc. You can configure it with settings.
+
+Styleguide: css_lib.styles.generic
+*/
+/*! purgecss start ignore */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0px;
+}
+
+main {
+  display: block;
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Show the overflow in IE
+3. Correct the inheritance of border color in Firefox
+*/
+hr {
+  height: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: monospace, monospace;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+}
+
+sub,
+sup {
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.4em;
+}
+
+sub {
+  top: 0.3em;
+}
+
+/**
+1. Remove text indentation from table contents in Chrome and Safari
+2. Correct table border color inheritance in all Chrome and Safari
+*/
+table {
+  text-indent: 0;
+  border-color: inherit;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  vertical-align: bottom;
+}
+
+source {
+  display: none;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden],
+template {
+  display: none;
+}
+
+legend {
+  display: table;
+  max-width: 100%;
+  white-space: normal;
+}
+
+summary {
+  display: list-item;
+}
+
+progress {
+  vertical-align: baseline;
+}
+
+/**
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+*/
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  margin: 0;
+}
+
+button {
+  text-transform: none;
+}
+
+button,
+[type=button],
+[type=reset],
+[type=submit] {
+  -webkit-appearance: button;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+[type=search] {
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
+}
+
+textarea {
+  overflow: auto;
+}
+
+::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/**
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to 'inherit' in Safari.
+*/
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  font: inherit;
+}
+
+/*! purgecss end ignore */
+/*
 Btn
 
 Helper for creating buttons. Prepares any element to styling as a button.
@@ -37,6 +216,58 @@ Styleguide: css_lib.helpers.btn
   background: none;
   border: 0;
   cursor: pointer;
+}
+
+/*
+Wrapper
+
+The helper-container for the main content of the page. The maximum width is set in the [settings](section-settings.html#kssref-settings-general). The default is `1200px`.
+
+The container has sides `padding` that equal to gutters so that the content does not stick to sides on small screens. On wide screens the container is centered.
+
+Markup: ../../../docs/examples/css_lib-helpers/wrapper/wrapper.html
+
+Styleguide: css_lib.helpers.wrapper
+*/
+.wrapper {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.wrapper {
+  padding-right: calc(var(--ml-gg) * 1);
+  padding-left: calc(var(--ml-gg) * 1);
+}
+
+/*
+Ratio-box
+
+Helper for creating containers, with proportional width and height. Implemented using a pseudo-element with a `padding-bottom` in %.
+
+The default aspect ratio is 16:9.
+
+.Pt75p_b - 4:3 aspect ratio.
+.Pt100p_b - 1:1 aspect ratio.
+
+Markup: ../../../docs/examples/css_lib-helpers/ratio-block/ratio-block.hbs
+
+Styleguide: css_lib.helpers.ratio-box
+*/
+.ratio-box {
+  position: relative;
+}
+.ratio-box::before {
+  display: block;
+  width: 100%;
+  padding-top: 56.25%;
+  content: "";
+}
+.ratio-box > :first-child {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
 }
 
 html {
@@ -70,8 +301,7 @@ textarea {
 }
 
 div {
-  scrollbar-width: auto;
-  scrollbar-color: #3e4144 #16181c;
+  scrollbar-width: none;
 }
 
 .Bgc-white {
@@ -159,8 +389,8 @@ div {
   height: var(--ml-headerH);
 }
 
-.Ps-sk {
-  position: sticky;
+.Ps-f {
+  position: fixed;
 }
 
 .Bgc\#000\*50p {
@@ -357,6 +587,14 @@ div {
   background-color: var(--ml-secondary200);
 }
 
+.Mb6u_\:div div {
+  margin-bottom: 1.5rem;
+}
+
+.P0\;2u_\:div div {
+  padding: 0px 0.5rem;
+}
+
 .-Ts_\:input\,\:textarea input, .-Ts_\:input\,\:textarea textarea {
   transition-duration: 0.3s;
   transition-property: background-color, border-color, color, fill, stroke, backdrop-filter, box-shadow, filter, opacity, transform;
@@ -422,6 +660,14 @@ div {
   color: var(--ml-accent900);
 }
 
+.Fds-c {
+  field-sizing: content;
+}
+
+.Txw-w {
+  text-wrap: wrap;
+}
+
 .Rs-n {
   resize: none;
 }
@@ -431,9 +677,14 @@ div {
     padding: 0px 0.75rem;
   }
 }
-@media (min-width: 768px) {
-  .md_H160u {
-    height: 40rem;
+@media (max-width: 767px) {
+  .\<md_Fns3u {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .\<md_Fns4u {
+    font-size: 1rem;
   }
 }
 @media (min-width: 768px) {
@@ -442,19 +693,8 @@ div {
   }
 }
 @media (min-width: 768px) {
-  .md_T5p {
-    top: 5%;
-  }
-}
-@media (min-width: 768px) {
-  .md_Bdrd5u {
-    border-radius: 1.25rem;
-  }
-}
-@media (min-width: 768px) {
-  .md_-Bdtrd5u {
-    border-top-right-radius: 1.25rem;
-    border-top-left-radius: 1.25rem;
+  .md_M-a {
+    margin: auto;
   }
 }
 @media (min-width: 768px) {
@@ -478,8 +718,8 @@ div {
   }
 }
 @media (min-width: 768px) {
-  .md_T38u {
-    top: 9.5rem;
+  .md_T35u {
+    top: 8.75rem;
   }
 }
 @media (min-width: 768px) {
@@ -487,34 +727,40 @@ div {
     padding: 0px 1.25rem;
   }
 }
-@media (min-width: 768px) {
-  .md_W38gg {
-    width: calc(var(--ml-gg) * 38);
+@media (min-width: 992px) {
+  .lg_Fns4u {
+    font-size: 1rem;
   }
 }
-@media (min-width: 768px) {
-  .md_H170u {
-    height: 42.5rem;
+@media (max-height: 768px) {
+  .\@\:h\<\=gMd_H100vh {
+    height: 100vh;
   }
 }
-@media (min-width: 768px) {
-  .md_Bdrd3u {
-    border-radius: 0.75rem;
+@media (min-height: 768px) {
+  .\@\:h\>\=gMd_H160u {
+    height: 40rem;
   }
 }
-@media (min-width: 768px) {
-  .md_Bdtlr3u {
-    border-top-left-radius: 0.75rem;
+@media (min-height: 768px) {
+  .\@\:h\>\=gMd_M-a {
+    margin: auto;
   }
 }
-@media (min-width: 768px) {
-  .md_Bdblr3u {
-    border-bottom-left-radius: 0.75rem;
+@media (min-width: 600px) {
+  .\@\:w\>\=600_Bdrd5u {
+    border-radius: 1.25rem;
   }
 }
 @container form (min-width: 600px) {
   .\@c\:form\:w\>\=600_P2u\;3u {
     padding: 0.5rem 0.75rem;
+  }
+}
+@media (min-width: 600px) {
+  .\@\:w\>\=600_-Bdtrd5u {
+    border-top-right-radius: 1.25rem;
+    border-top-left-radius: 1.25rem;
   }
 }
 @media (hover) {
@@ -572,18 +818,18 @@ div {
     opacity: 1;
   }
 }
-@layer base {
-  .\@l\:base_Mb6u_\:div div {
-    margin-bottom: 1.5rem;
-  }
-}
-@layer base {
-  .\@l\:base_P0\;2u_\:div div {
-    padding: 0px 0.5rem;
+@media (min-width: 768px) and (max-width: 992px) {
+  .\@\:w\>\=gMd\:w\<\=gLg_Fns3\.5u {
+    font-size: 0.875rem;
   }
 }
 @media (hover) {
   .\@\:hv_Bdc-\$accent400_\!fw\:h:not(:focus-within):hover {
     border-color: var(--ml-accent400);
+  }
+}
+@supports (not (field-sizing: content)) {
+  .\@s\:\!Fds-c_H2lh {
+    height: 2lh;
   }
 }
