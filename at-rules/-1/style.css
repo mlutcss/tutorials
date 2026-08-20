@@ -21,7 +21,6 @@
 }
 
 html {
-  box-sizing: border-box;
   --ml-accent500: rgba(231, 233, 234, 0.5);
   --ml-accent900: #e7e9ea;
   --ml-accent850: #0f1419;
@@ -34,25 +33,6 @@ html {
   --ml-secondary400: rgba(0,0,0,0.40);
   --ml-secondary300: rgba(0,0,0,0.20);
   --ml-secondary200: rgba(0,0,0,0.10);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: inherit;
-}
-
-button,
-input,
-textarea {
-  font-family: inherit;
-  font-size: 100%;
-  margin: 0;
-}
-
-div {
-  scrollbar-width: none;
-  scrollbar-color: #3e4144 #16181c;
 }
 
 .Bgc-white {
@@ -103,13 +83,17 @@ div {
   align-items: center;
 }
 
-.Mxw600 {
-  max-width: 600px;
+.Mxw-gSm {
+  max-width: 520px;
 }
 
 .-Sz100p {
   width: 100%;
   height: 100%;
+}
+
+.Ov-h {
+  overflow: hidden;
 }
 
 .Bgc-black {
@@ -122,6 +106,10 @@ div {
 
 .P0\;0\;5u {
   padding: 0px 0px 1.25rem;
+}
+
+.Ps {
+  position: relative;
 }
 
 .Ctnn-form {
@@ -140,8 +128,12 @@ div {
   height: var(--ml-headerH);
 }
 
-.Ps-f {
-  position: fixed;
+.Ps-sk {
+  position: sticky;
+}
+
+.T0 {
+  top: 0px;
 }
 
 .Bgc\#000\*50p {
@@ -258,20 +250,8 @@ div {
   padding: 0px;
 }
 
-.Ps {
-  position: relative;
-}
-
-.Mt-\$headerH {
-  margin-top: var(--ml-headerH);
-}
-
 .H35u {
   height: 8.75rem;
-}
-
-.Ov-h {
-  overflow: hidden;
 }
 
 .Mb15u {
@@ -284,10 +264,6 @@ div {
 
 .Zi2 {
   z-index: 2;
-}
-
-.T0 {
-  top: 0px;
 }
 
 .L0 {
@@ -424,6 +400,11 @@ div {
 }
 
 @media (min-width: 520px) {
+  .sm_Mxh90vh {
+    max-height: 90vh;
+  }
+}
+@media (min-width: 520px) {
   .sm_P0\;3u_\:div div {
     padding: 0px 0.75rem;
   }
@@ -436,11 +417,6 @@ div {
 @media (max-width: 767px) {
   .\<md_Fns4u {
     font-size: 1rem;
-  }
-}
-@media (min-width: 768px) {
-  .md_Mxh90vh {
-    max-height: 90vh;
   }
 }
 @media (min-width: 768px) {
@@ -483,6 +459,11 @@ div {
     font-size: 1rem;
   }
 }
+@media (min-width: 768px) and (max-width: 991px) {
+  .md\:lg_Fns3\.5u {
+    font-size: 0.875rem;
+  }
+}
 @media (max-height: 768px) {
   .\@\:h\<\=gMd_H100vh {
     height: 100vh;
@@ -493,25 +474,29 @@ div {
     height: 40rem;
   }
 }
-@media (min-height: 768px) {
-  .\@\:h\>\=gMd_M-a {
+@media (min-height: 520px) {
+  .\@\:h\>\=gSm_M-a {
     margin: auto;
   }
 }
-@media (min-width: 600px) {
-  .\@\:w\>\=600_Bdrd5u {
-    border-radius: 1.25rem;
+@media (min-width: 520px) {
+  .\@\:w\>\=gSm_Bdrd3u {
+    border-radius: 0.75rem;
   }
 }
-@container form (min-width: 600px) {
-  .\@c\:form\:w\>\=600_P2u\;3u {
+@media (min-width: 520px) {
+  .\@\:w\>\=gSm_-Bdtlr3u {
+    --ml-bdtlr: 0.75rem;
+  }
+}
+@media (min-width: 520px) {
+  .\@\:w\>\=gSm_Bdblr3u {
+    border-bottom-left-radius: 0.75rem;
+  }
+}
+@container form (min-width: 400px) {
+  .\@c\:form\:w\>\=400_P2u\;3u {
     padding: 0.5rem 0.75rem;
-  }
-}
-@media (min-width: 600px) {
-  .\@\:w\>\=600_-Bdtrd5u {
-    border-top-right-radius: 1.25rem;
-    border-top-left-radius: 1.25rem;
   }
 }
 @media (hover) {
@@ -569,18 +554,13 @@ div {
     opacity: 1;
   }
 }
-@media (min-width: 768px) and (max-width: 992px) {
-  .\@\:w\>\=gMd\:w\<\=gLg_Fns3\.5u {
-    font-size: 0.875rem;
-  }
-}
 @media (hover) {
   .\@\:hv_Bdc-\$accent400_\!fw\:h:not(:focus-within):hover {
     border-color: var(--ml-accent400);
   }
 }
 @supports (not (field-sizing: content)) {
-  .\@s\:\!Fds-c_H2lh {
+  .\@s\:\!fds-c_H2lh {
     height: 2lh;
   }
 }

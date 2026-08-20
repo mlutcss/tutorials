@@ -21,7 +21,6 @@
 }
 
 html {
-  box-sizing: border-box;
   --ml-accent500: rgba(231, 233, 234, 0.5);
   --ml-accent900: #e7e9ea;
   --ml-accent850: #0f1419;
@@ -34,25 +33,6 @@ html {
   --ml-secondary400: rgba(0,0,0,0.40);
   --ml-secondary300: rgba(0,0,0,0.20);
   --ml-secondary200: rgba(0,0,0,0.10);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: inherit;
-}
-
-button,
-input,
-textarea {
-  font-family: inherit;
-  font-size: 100%;
-  margin: 0;
-}
-
-div {
-  scrollbar-width: auto;
-  scrollbar-color: #3e4144 #16181c;
 }
 
 .Bgc-white {
@@ -103,32 +83,41 @@ div {
   align-items: center;
 }
 
-.Mxw600 {
-  max-width: 600px;
+.W38gg {
+  width: calc(var(--ml-gg) * 38);
 }
 
-.W90p {
-  width: 90%;
-}
-
-.H160u {
-  height: 40rem;
+.H170u {
+  height: 42.5rem;
 }
 
 .Mxh90vh {
   max-height: 90vh;
 }
 
+.Bdrd3u {
+  border-radius: 0.75rem;
+}
+
+.Ov-h {
+  overflow: hidden;
+}
+
+.-Sz100p {
+  width: 100%;
+  height: 100%;
+}
+
 .Bgc-black {
   background-color: black;
 }
 
-.T5p {
-  top: 5%;
+.Bdtlr3u {
+  border-top-left-radius: 0.75rem;
 }
 
-.Bdrd5u {
-  border-radius: 1.25rem;
+.Bdblr3u {
+  border-bottom-left-radius: 0.75rem;
 }
 
 .Ovy-s {
@@ -139,6 +128,10 @@ div {
   padding: 0px 0px 1.25rem;
 }
 
+.Ps {
+  position: relative;
+}
+
 .P2u\;3u {
   padding: 0.5rem 0.75rem;
 }
@@ -147,17 +140,16 @@ div {
   height: var(--ml-headerH);
 }
 
-.Ps-f {
-  position: fixed;
+.Ps-sk {
+  position: sticky;
+}
+
+.T0 {
+  top: 0px;
 }
 
 .Bgc\#000\*50p {
   background-color: rgba(0, 0, 0, 0.5);
-}
-
-.-Bdtrd5u {
-  border-top-right-radius: 1.25rem;
-  border-top-left-radius: 1.25rem;
 }
 
 .Zi20 {
@@ -172,11 +164,6 @@ div {
   justify-content: flex-start;
 }
 
-.-Sz100p {
-  width: 100%;
-  height: 100%;
-}
-
 .W10p {
   width: 10%;
 }
@@ -185,20 +172,16 @@ div {
   height: 100%;
 }
 
-.Fnf-ih {
-  font-family: inherit;
-}
-
-.Fns100p {
-  font-size: 100%;
-}
-
 .Bd-n {
   border: none;
 }
 
 .Bgc-tp {
   background-color: transparent;
+}
+
+.Bgc-\$secondary900_h:hover {
+  background-color: var(--ml-secondary900);
 }
 
 .Apcr1 {
@@ -231,6 +214,10 @@ div {
   vertical-align: bottom;
 }
 
+.W90p {
+  width: 90%;
+}
+
 .Fnw700 {
   font-weight: 700;
 }
@@ -249,6 +236,10 @@ div {
 
 .Bgc-\$accent900 {
   background-color: var(--ml-accent900);
+}
+
+.Bgc-\$secondary850_h:hover {
+  background-color: var(--ml-secondary850);
 }
 
 .C-\$accent850 {
@@ -275,20 +266,8 @@ div {
   padding: 0px;
 }
 
-.Ps {
-  position: relative;
-}
-
-.Mt-\$headerH {
-  margin-top: var(--ml-headerH);
-}
-
 .H50u {
   height: 12.5rem;
-}
-
-.Ov-h {
-  overflow: hidden;
 }
 
 .Mb20u {
@@ -303,10 +282,6 @@ div {
   z-index: 2;
 }
 
-.T0 {
-  top: 0px;
-}
-
 .L0 {
   left: 0px;
 }
@@ -315,15 +290,27 @@ div {
   gap: 1.25rem;
 }
 
+.Bgc-\$secondary200_h:hover {
+  background-color: var(--ml-secondary200);
+}
+
 .Bgc-\$secondary400 {
   background-color: var(--ml-secondary400);
+}
+
+.Bgc-\$secondary300_h:hover {
+  background-color: var(--ml-secondary300);
 }
 
 .P2u {
   padding: 0.5rem;
 }
 
-.O1 {
+.O0 {
+  opacity: 0;
+}
+
+.-Ctx-wallpaper:hover .\^wallpaper\:h\:_O1 {
   opacity: 1;
 }
 
@@ -357,6 +344,10 @@ div {
 
 .Bgc-\$secondary200 {
   background-color: var(--ml-secondary200);
+}
+
+.O1_h:hover {
+  opacity: 1;
 }
 
 .-Ts_\:input\,\:textarea input, .-Ts_\:input\,\:textarea textarea {
@@ -432,62 +423,10 @@ div {
   color: var(--ml-accent900);
 }
 
+.Txw-w {
+  text-wrap: wrap;
+}
+
 .Rs-n {
   resize: none;
-}
-
-.W38gg {
-  width: calc(var(--ml-gg) * 38);
-}
-
-.H170u {
-  height: 42.5rem;
-}
-
-.Bdrd3u {
-  border-radius: 0.75rem;
-}
-
-.Bdtlr5u {
-  border-top-left-radius: 1.25rem;
-}
-
-.Bdblr3u {
-  border-bottom-left-radius: 0.75rem;
-}
-
-.Ps-sk {
-  position: sticky;
-}
-
-.Bdtlr3u {
-  border-top-left-radius: 0.75rem;
-}
-
-.Bgc-\$secondary900_h:hover {
-  background-color: var(--ml-secondary900);
-}
-
-.Bgc-\$secondary850_h:hover {
-  background-color: var(--ml-secondary850);
-}
-
-.Bgc-\$secondary200_h:hover {
-  background-color: var(--ml-secondary200);
-}
-
-.Bgc-\$secondary300_h:hover {
-  background-color: var(--ml-secondary300);
-}
-
-.O0 {
-  opacity: 0;
-}
-
-.-Ctx-wallpaper:hover .\^wallpaper\:h\:_O1 {
-  opacity: 1;
-}
-
-.O1_h:hover {
-  opacity: 1;
 }
