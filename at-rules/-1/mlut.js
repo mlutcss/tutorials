@@ -1,4 +1,4 @@
-import { jitEngine } from 'https://unpkg.com/@mlut/core@2.5.1/dist/index.js';
+import { jitEngine } from 'https://unpkg.com/@mlut/web@2/dist/core.js';
 
 const bodyContent = document.body.outerHTML;
 const headElm = document.head;
