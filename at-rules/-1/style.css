@@ -1,3 +1,13 @@
+/*
+CSS variables
+
+Global CSS custom properties which used in mlut.
+
+--ml-gg = 0.75rem - [grid gutter](section-concepts.html#kssref-concepts-custom_unit-gg).
+--ml-gscc = 12 - number of columns in the grid system. Sets by [$gs-columns](section-settings.html#kssref-settings-gs). Available only with `$legacy-grid-system` flag enabled
+
+Styleguide: css_lib.styles.css_vars
+*/
 :root {
   --ml-gg: 0.75rem;
 }
@@ -7,6 +17,15 @@
   }
 }
 
+/*
+Btn
+
+Helper for creating buttons. Prepares any element to styling as a button.
+
+Markup: ../../../docs/examples/css_lib-helpers/btn/btn.html
+
+Styleguide: css_lib.helpers.btn
+*/
 .btn {
   display: inline-block;
   margin: 0;
@@ -294,7 +313,7 @@ div {
   background-color: var(--ml-secondary400);
 }
 
-.O1 {
+.O1_f:focus {
   opacity: 1;
 }
 
@@ -328,6 +347,10 @@ div {
 
 .Bgc-\$secondary200 {
   background-color: var(--ml-secondary200);
+}
+
+.O1_fw:focus-within {
+  opacity: 1;
 }
 
 .Mb6u_\>\* > * {
@@ -541,7 +564,7 @@ div {
   }
 }
 @media (hover) {
-  .\@\:hv_Bgc-\$secondary200_h:hover {
+  .\@\:hv_Bgc-\$secondary200_h\,fw:hover, .\@\:hv_Bgc-\$secondary200_h\,fw:focus-within {
     background-color: var(--ml-secondary200);
   }
 }

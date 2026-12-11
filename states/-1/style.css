@@ -40,6 +40,7 @@ Styleguide: css_lib.helpers.btn
 }
 
 html {
+  box-sizing: border-box;
   --ml-accent500: rgba(231, 233, 234, 0.5);
   --ml-accent900: #e7e9ea;
   --ml-accent850: #0f1419;
@@ -52,6 +53,25 @@ html {
   --ml-secondary400: rgba(0,0,0,0.40);
   --ml-secondary300: rgba(0,0,0,0.20);
   --ml-secondary200: rgba(0,0,0,0.10);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  margin: 0;
+}
+
+div {
+  scrollbar-width: auto;
+  scrollbar-color: #3e4144 #16181c;
 }
 
 .Bgc-white {
@@ -309,7 +329,7 @@ html {
   gap: 1.25rem;
 }
 
-.Bgc-\$secondary200_h:hover {
+.Bgc-\$secondary200_h\,fw:hover, .Bgc-\$secondary200_h\,fw:focus-within {
   background-color: var(--ml-secondary200);
 }
 
@@ -330,6 +350,10 @@ html {
 }
 
 .-Ctx-wallpaper:hover .\^wallpaper\:h\:_O1 {
+  opacity: 1;
+}
+
+.O1_f:focus {
   opacity: 1;
 }
 
@@ -365,7 +389,7 @@ html {
   background-color: var(--ml-secondary200);
 }
 
-.O1_h:hover {
+.O1_h\,fw:hover, .O1_h\,fw:focus-within {
   opacity: 1;
 }
 
