@@ -407,6 +407,10 @@ div {
   color: var(--ml-accent900);
 }
 
+.Fils {
+  field-sizing: content;
+}
+
 .Txw-w {
   text-wrap: wrap;
 }
@@ -576,7 +580,7 @@ div {
   }
 }
 @supports (not (field-sizing: content)) {
-  .\@s\:\!fils-c_H2lh {
-    height: 2lh;
+  .\@s\:\!fils_H12u {
+    height: 3rem;
   }
 }
