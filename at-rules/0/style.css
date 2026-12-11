@@ -430,3 +430,15 @@ html {
 .Rs-n {
   resize: none;
 }
+
+.Bgc-\$secondary200_h\,fw:hover, .Bgc-\$secondary200_h\,fw:focus-within {
+  background-color: var(--ml-secondary200);
+}
+
+.O1_f:focus {
+  opacity: 1;
+}
+
+.O1_fw:focus-within {
+  opacity: 1;
+}
