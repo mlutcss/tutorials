@@ -160,10 +160,6 @@ div {
   background-color: rgba(0, 0, 0, 0.5);
 }
 
-.Bgc\#000\*0\.5 {
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
 .Zi20 {
   z-index: 20;
 }
@@ -430,8 +426,8 @@ div {
   }
 }
 @media (min-width: 520px) {
-  .sm_-Bdtlr3u {
-    --ml-bdtlr: 0.75rem;
+  .sm_Bdtlr3u {
+    border-top-left-radius: 0.75rem;
   }
 }
 @media (min-width: 520px) {
